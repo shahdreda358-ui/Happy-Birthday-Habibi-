@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Letter For You ❤️</title>
+
+    <link rel="stylesheet" href="./memories.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body class="letter-page">
+
+
+    <div class="letter-container">
+
+        <div class="letter-card">
+
+            <div class="letter-heart">
+                ❤️
+            </div>
+
+            <div class="small-title">
+                A LETTER FOR YOU
+            </div>
+
+            <h1>
+                ولسه الحكاية مخلصتش...
+            </h1>
+
+
+            <div class="message">
+
+                <p id="typing-message"></p>
+
+                <p class="final-message" id="final-message">
+                    بحبك...
+                    <br>
+                    وهفضل أختارك كل مرة. ❤️
+                </p>
+
+            </div>
+
+            <a href="final.html" class="main-btn">
+                One More Thing ❤️
+            </a>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const message = ` من اول يوم بقيتي معايا فيه و شوفتك و عرفت يعني ايه حب و أنا أشوف حد يساوي الدنيا كلها و من ساعتها و بتمنى متغيبيش ابدا  
+هيفضل دايما مفيش حاجة احلى من وجودك و اني ابقى شايفك قدامي و عينك اللي دايما بركز فيها 
+
+ 
+يمكن ذكرياتنا و صورنا مش كتير بس دي لحظات و ذكريات معاكي كانّها كانت عمر كامل مش مجرد ساعت و ان شاءالله عمرنا مع بعض كله أوقات و ذكريات حلوة
+
+و عايزك دايما تبقي اني بحبك و هفضل احبك و هتفضلي احلى و اجمل حاجة في حياتي العمر كله 
+
+و كل حاجة حصلت بينا مكنش بيفرق معايا حاجة غير خاطرك و زعلك لان مفيش اهم عندي من خاطرك و انك تبقي مبسوطة و بتضحكي علطول 
+
+و على قد ما احنا بعاد على قد ما انت دايما قدامي و معايا في كل وقت و عينك و صورتك في دماغي مبيفارقونيش و بتمني تبقي معايا علطول
+
+ 
+`;
+
+        const messageElement = document.getElementById("typing-message");
+        const finalMessage = document.getElementById("final-message");
+
+        const words = message.trim().split(/\s+/);
+
+        let index = 0;
+
+        // نخفي الرسالة الأخيرة في البداية
+        finalMessage.style.opacity = "0";
+        finalMessage.style.transform = "translateY(15px)";
+
+        function typeWord() {
+
+            if (index < words.length) {
+
+                messageElement.innerHTML +=
+                    words[index] + " ";
+
+                index++;
+
+                setTimeout(typeWord, 180);
+
+            } else {
+
+                // بعد انتهاء الرسالة
+                setTimeout(() => {
+
+                    finalMessage.style.transition =
+                        "opacity 1s ease, transform 1s ease";
+
+                    finalMessage.style.opacity = "1";
+
+                    finalMessage.style.transform =
+                        "translateY(0)";
+
+                }, 700);
+            }
+        }
+
+        // بداية الكتابة
+        setTimeout(typeWord, 800);
+
+    </script>
+</body>
+
+</html>
